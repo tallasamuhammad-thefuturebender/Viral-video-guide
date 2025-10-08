@@ -3,34 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Guide: Create Viral Videos Fast</title>
+<title>Free Video Creation Guide</title>
 <style>
   body {
     font-family: 'Poppins', sans-serif;
-    background: #f3f4f6;
     margin: 0;
     padding: 0;
+    background: url('https://images.unsplash.com/photo-1581092795363-2d72d54a8b99?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+    background-size: cover;
+  }
+  .overlay {
+    background-color: rgba(0,0,0,0.6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
   }
   .container {
     max-width: 600px;
-    margin: 50px auto;
     background: #fff;
     border-radius: 12px;
     padding: 30px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
   }
   h1 {
-    text-align: center;
     color: #1e3a8a;
     margin-bottom: 20px;
     font-size: 28px;
   }
   p {
-    text-align: center;
     color: #4b5563;
     font-size: 16px;
     line-height: 1.5;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
   input[type="text"], input[type="email"] {
     width: 100%;
@@ -54,39 +61,61 @@
   button:hover {
     background-color: #1d4ed8;
   }
+  .countdown {
+    font-size: 16px;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
   .footer {
-    text-align: center;
+    margin-top: 20px;
     font-size: 14px;
     color: #9ca3af;
-    margin-top: 20px;
   }
 </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Get Your Free Video Creation Guide</h1>
-    <p>Turn text into ultra-HD viral videos in minutes! Perfect for TikTok, YouTube, Instagram. Enter your info to get instant access.</p>
+  <div class="overlay">
+    <div class="container">
+      <h1>Get Your Free Video Creation Guide</h1>
+      <p>Turn text into ultra-HD viral videos in minutes! Perfect for TikTok, YouTube, Instagram. Enter your info below and get instant access.</p>
 
-    <!-- Form sederhana, langsung redirect ke affiliate -->
-    <form onsubmit="return goAffiliate();">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <button type="submit">Get Access Now</button>
-    </form>
+      <!-- Form Email Capture -->
+      <form id="emailForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <button type="submit">Get Access Now</button>
+      </form>
 
-    <div class="footer">No spam. Unsubscribe anytime.</div>
+      <div class="countdown">Redirecting in <span id="timer">5</span> seconds...</div>
+      <div class="footer">No spam. Unsubscribe anytime.</div>
+    </div>
   </div>
 
   <script>
-    function goAffiliate() {
-      // Optional: simpan nama & email di database/email marketing nanti
-      var name = document.querySelector('input[name="name"]').value;
-      var email = document.querySelector('input[name="email"]').value;
+    const affiliateLink = "https://jvz9.com/c/3426587/415009/";
+    let seconds = 5;
+    const timerEl = document.getElementById('timer');
 
-      // Direct ke affiliate link JVZoo
-      window.location.href = "https://jvz9.com/c/3426587/415009/";
-      return false;
-    }
+    const countdown = setInterval(() => {
+      seconds--;
+      timerEl.textContent = seconds;
+      if(seconds <= 0){
+        clearInterval(countdown);
+        window.location.href = affiliateLink;
+      }
+    }, 1000);
+
+    // Email form submit
+    document.getElementById('emailForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Optional: integrasi ke Mailchimp / ConvertKit / Google Forms di sini
+      const name = this.name.value;
+      const email = this.email.value;
+      console.log("Captured:", name, email); // sementara, bisa diganti integrasi email provider
+
+      // Redirect setelah submit
+      window.location.href = affiliateLink;
+    });
   </script>
 </body>
 </html>
